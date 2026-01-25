@@ -1,39 +1,48 @@
 #include<stdio.h>
-#include "pointer.h"
-#include "array.h"
-#include "selfRefferencialStructure.h"
-#include "recursion.h"
+#include<stdlib.h>
+#include"header.h"
+#include"pointer.h"
+void createArray();
+void accessArray();
+void insertAnElementToArray();
+void appendingAnElementToArray();
+void deletingAnElementFromArray();
+void searchingAnElementInArray();
+void sortingArray();
+void pointersDemo();
+void relationShipBetweenArrayAndPointers();
+void callByValueDemo(int,int);
+void callByReferenceDemo(int*,int*);
+void passingAnArrayToTheFunction(int [],int);
+int* returnAnArray();
 
-void arrayConcepts();
-void pointerConcepts();
-void selfReferencialStructure();
-void recursionConcept();
 
 int main()
 {
     int choice;
-    do
+    while(1)
     {
-        printf("1.Array concepts\n");
-        printf("2.Pointer concepts\n");
-        printf("3.Self referencial structure  concepts\n");
-        printf("4.Recursion concepts\n");
-        printf("5.to exit\n");
-        printf("Enter your choice\n");
+        printf("1.Array Creation\n2.Array Insertion\n3.Array Appending\n4.Array Deletion\n5.SearchingAnElementInArray\n6.sortingArray\n7.Exit\n");
+         printf("1.callByValueDemo\n2.callByReferenceDemo\n3.passingAnArrayToTheFunction\n4.returnAnArray\n");
+        printf("Enter the choice\n");
         scanf("%d",&choice);
         switch(choice)
         {
-            case 1:arrayConcepts();break;
-            case 2:pointerConcepts();break;
-            case 3:selfReferencialStructure();break;
-            case 4:recursionConcept();break;
-            case 5:printf("Exitting..");break;
-            default:printf("Enter the cprrect number between (1-5)\n");
+            case 1:createArray(); break;
+            case 2:insertAnElementToArray(); break;
+            case 3:appendingAnElementToArray();break;
+            case 4:deletingAnElementFromArray(); break;
+            case 5:searchingAnElementInArray();break;
+            case 6:sortingArray();break;
+            case 7:pointersDemo();break;
+            case 8:relationShipBetweenArbreakrayAndPointers();break;
+            case 9:callByValueDemo(int,int);break:
+            case 10:callByReferenceDemo(int*,int*);break:
+            case 11:passingAnArrayToTheFunction(int [],int);break:
+            case 12:returnAnArray();break;
+            case 13:exit(1);break;
+            default: printf("Enter the choices between 1 and 13");
         }
-    }while(choice!=5);
+    }
     return 0;
 }
-
-
-
-
