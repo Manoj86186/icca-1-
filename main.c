@@ -1,47 +1,62 @@
-#include<stdio.h>
-#include<stdlib.h>
-#include"header.h"
-#include"pointer.h"
-void createArray();
-void accessArray();
-void insertAnElementToArray();
-void appendingAnElementToArray();
-void deletingAnElementFromArray();
-void searchingAnElementInArray();
-void sortingArray();
+#include <stdio.h>
+#include <stdlib.h>
+#include "header.h"
+#include "pointer.h"
+
+void arrayCreation();
+void arrayAccesing();
+void arrayInsertion();
+void arrayAppending();
+void arrayDelittion();
+void arraySorting();
 void pointersDemo();
 void relationShipBetweenArrayAndPointers();
-void callByValueDemo(int,int);
-void callByReferenceDemo(int*,int*);
-void passingAnArrayToTheFunction(int [],int);
+void callByValueDemo(int, int);
+void callByReferenceDemo(int*, int*);
+void passingAnArrayToTheFunction(int [], int);
 int* returnAnArray();
-
 
 int main()
 {
-    int choice;
-    while(1)
+    int choice, a = 10, b = 20, n = 5;
+    int arr[100];
+
+    while (1)
     {
-        printf("1.Array Creation\n2.Array Insertion\n3.Array Appending\n4.Array Deletion\n5.SearchingAnElementInArray\n6.sortingArray\n7.Exit\n");
-         printf("1.callByValueDemo\n2.callByReferenceDemo\n3.passingAnArrayToTheFunction\n4.returnAnArray\n");
-        printf("Enter the choice\n");
-        scanf("%d",&choice);
-        switch(choice)
+        printf("\n--- MENU ---\n");
+        printf("1. Array Creation\n");
+        printf("2. Array Insertion\n");
+        printf("3. Array Appending\n");
+        printf("4. Array Deletion\n");
+        printf("5. Searching An Element In Array\n");
+        printf("6. Sorting Array\n");
+        printf("7. Pointers Demo\n");
+        printf("8. Relationship Between Array And Pointers\n");
+        printf("9. Call By Value Demo\n");
+        printf("10. Call By Reference Demo\n");
+        printf("11. Passing An Array To The Function\n");
+        printf("12. Return An Array\n");
+        printf("13. Exit\n");
+        printf("Enter the choice: ");
+
+        scanf("%d", &choice);
+
+        switch (choice)
         {
-            case 1:createArray(); break;
-            case 2:insertAnElementToArray(); break;
-            case 3:appendingAnElementToArray();break;
-            case 4:deletingAnElementFromArray(); break;
-            case 5:searchingAnElementInArray();break;
-            case 6:sortingArray();break;
-            case 7:pointersDemo();break;
-            case 8:relationShipBetweenArbreakrayAndPointers();break;
-            case 9:callByValueDemo(int,int);break:
-            case 10:callByReferenceDemo(int*,int*);break:
-            case 11:passingAnArrayToTheFunction(int [],int);break:
-            case 12:returnAnArray();break;
-            case 13:exit(1);break;
-            default: printf("Enter the choices between 1 and 13");
+            case 1: arrayCreation(); break;
+            case 2: arrayAccesing(); break;
+            case 3: arrayInsertion(); break;
+            case 4: arrayAppending(); break;
+            case 5: arrayDelittion(); break;
+            case 6: arraySorting(); break;
+            case 7: pointersDemo(); break;
+            case 8: relationShipBetweenArrayAndPointers(); break;
+            case 9: callByValueDemo(a, b); break;
+            case 10: callByReferenceDemo(&a, &b); break;
+            case 11: passingAnArrayToTheFunction(arr, n); break;
+            case 12: returnAnArray(); break;
+            case 13: exit(0); break;
+            default: printf("Enter a choice between 1 and 13\n");
         }
     }
     return 0;

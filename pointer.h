@@ -1,81 +1,57 @@
-void pointerConcepts()
-{
-    void acseessingOfPointerValue();
-    void pointerWithArray();
-    void callByAValue(int );
-    void callByARefference(int *);
-    int choice;
-    do
-    {
-        int choice;
-        printf("1.Acseessing of pointer value\n");
-        printf("2.Pointer with array\n");
-        printf("3.Call by a value\n");
-        printf("4.Call by a refference\n");
-        printf("5.To exit\n");
-        printf("Enter your choice\n");
-        scanf("%d",&choice);
-        switch(choice)
-        {
-            case 1:acseessingOfPointerValue();break;
-            case 2:pointerWithArray();break;
-            case 3:{
-                int a;
-                printf("Enter the value for a:");
-                scanf("%d",&a);
-                printf("Before calling:%d\n",a);
-                callByAValue(a);
-                printf("after calling:%d\n",a);
-                };break;
-            case 4:
-            {
-                int b;
-                printf("Enter the value for b:");
-                scanf("%d",&b);
-                printf("\nBefore calling:%d\n",b);
-                callByARefference(&b);
-                printf("after calling:%d\n\n",b);
-            }
-            ;break;
-            case 5:printf("Exitting....\n");break;
-            default:printf("Enter the cprrect number between (1-5)\n");
-        }
-    }while(choice!=5);
 
+void pointersDemo();
+void relationShipBetweenArrayAndPointers();
+void callByValueDemo(int,int);
+void callByReferenceDemo(int*,int*);
+void passingAnArrayToTheFunction(int [],int);
+int* returnAnArray();
+
+
+void pointersDemo()
+{
+    float f =10.5;
+    float *ptrf;
+    ptrf = &f;
+    printf("Address of f using pointer:%u\n",ptrf);
+    printf("Value inside f using pointer:%f\n",*ptrf);
+
+    printf("Address of pointer variable *ptrf:%u\n",&ptrf);
 }
-void acseessingOfPointerValue()
+void relationShipBetweenArrayAndPointers()
 {
-    int a;
-    int *ptr;
-    printf("Enter the value for a:");
-    scanf("%d",&a);
-    ptr=&a;
-    printf("\nValue of variable'a':%d\n",a);
-    printf("Value of pionter 'ptr':%d\n",*ptr);
-    printf("addres of variable'a':%d\n",&a);
-    printf("addres of pionter 'ptr':%d\n\n",ptr);
+    int a[5] = {1,2,3,4,5},i;
+    printf("Address inside a:%u\n",a);
+    printf("Address of array  a's first element :%u\n",&a[0]);
 
-}
-
-void pointerWithArray()
-{
-    int a[5]={2,4,6,8,10},i;
-    int *ptr;
-    ptr=a;
+    printf("******Accessing Array elements using pointer's(Pointer arth)******\n");
     for(i=0;i<5;i++)
-    {
-        printf("array [%d] =%d\n",i,*(ptr+i));
-    }
+    printf("%u - %d\n",(a+i),*(a+i));
 
 }
- void callByAValue(int a)
- {
-     a=a+1;
-     printf("Inside :%d\n",a);
- }
- void callByARefference(int *b)
- {
-     *b=*b-1;
-      printf("Inside :%d\n",*b);
- }
+void callByValueDemo(int a,int b)
+{
+    a++;b++;
 
+    printf("Sum:%d\n",(a+b));
+}
+void callByReferenceDemo(int *a,int *b)
+{
+    *a = *a + 1;
+    *b = *b - 1;
+
+    printf("Sum:%d\n",(*a+*b));
+}
+void passingAnArrayToTheFunction(int arr[],int n)
+{
+    int i;
+    printf("Array elements\n");
+    for(i=0;i<n;i++)
+        printf("%d\t",*(a+i));
+        printf("\n");
+}
+
+int* returnAnArray()
+{
+    static int a[3] = {1,2,3};
+    return a;
+}
